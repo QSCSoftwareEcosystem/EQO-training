@@ -1,7 +1,9 @@
 # EQO training dry run — December 4, 2026
 
-**Time:** Friday, December 4, 10:00 a.m.–12:00 p.m. America/New_York (ET)  
-**Host:** ZGX-hosted EQO  
+**Time:** Friday, December 4, 10:00 a.m.–12:00 p.m. America/New_York (ET)
+
+**Host:** EQO Workbench
+
 **Format:** Facilitated walkthrough with participant exercises
 
 ## Session outcomes

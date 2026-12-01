@@ -153,10 +153,11 @@ available in this deployment. Suggested choices:
   includes citations. If unavailable or degraded, show its status and continue.
 - **Data or Knowledge:** locate a record or resource relevant to the example;
   distinguish informational records from executable workflow inputs.
-- **CLI/Python:** include only if the remote endpoint, installation, and
-  per-user authentication have passed their separate preflight checks. At
-  present these remote access paths are an optional evaluation, not a promised
-  participant activity. Do not put credentials in shell history or notebooks.
+- **CLI/Python:** use the [read-only examples](examples/) only if the remote
+  endpoint, installation, and per-user authentication have passed their
+  separate preflight checks. The examples cover status and discovery; they do
+  not submit workflows. Do not put credentials in shell history or notebook
+  cells.
 
 If none is confirmed available, use this time to inspect status messaging and
 capture what participants expected to find.

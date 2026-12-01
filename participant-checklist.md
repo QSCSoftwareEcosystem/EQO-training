@@ -9,6 +9,8 @@
 - [ ] I understand this is a dry run and will not submit hardware work.
 - [ ] If CLI or Python access is offered, I received the approved installation
       instructions and authentication method separately.
+- [ ] If remote client examples are offered, I can open the [CLI, Python, and
+      Jupyter example guide](examples/).
 
 ## During the session
 

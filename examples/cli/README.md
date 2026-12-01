@@ -34,6 +34,13 @@ eqo remote workflows list training --ca-bundle /path/to/eqo-pilot-root-ca.crt
 eqo remote runs list training --ca-bundle /path/to/eqo-pilot-root-ca.crt
 ```
 
+Use the built-in help to see the commands available in the installed client:
+
+```bash
+eqo remote --help
+eqo remote workflows --help
+```
+
 If your operating system already trusts the pilot CA, omit `--ca-bundle`.
 Never turn off TLS certificate verification.
 
@@ -50,3 +57,8 @@ Never turn off TLS certificate verification.
 
 These commands are read-only. They cannot submit or cancel runs, publish
 workflows, modify artifacts, or change deployment services.
+
+The current remote CLI does not expose Knowledge, ChatQEC prompts, database
+queries, or artifact downloads. Use the Workbench section guide for those
+activities; the Python examples demonstrate the supported read-only API
+surfaces.

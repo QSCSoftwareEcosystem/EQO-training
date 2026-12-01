@@ -2,6 +2,9 @@
 
 ## Before the session
 
+- [ ] I have opened the [shared task brief](shared-task/participant-brief.md)
+      and understand that the task compares evidence rather than racing for a
+      particular result.
 - [ ] I received the approved EQO Workbench URL and my own account details
       through the designated secure channel.
 - [ ] I can reach the Workbench from the intended network/browser.
@@ -25,6 +28,8 @@
       inputs/results; it does not replace the scientific package.
 - [ ] I understand that simulated/local evidence does not establish hardware
       execution or facility acceptance.
+- [ ] I can distinguish the design manifest from measured run output and know
+      that a small sweep does not establish an error-correction threshold.
 - [ ] If remote CLI/Python was tested, I could connect as myself without
       placing credentials in a notebook, command line, or shared document.
 

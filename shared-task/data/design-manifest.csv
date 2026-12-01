@@ -1,0 +1,5 @@
+condition,code_family,distance,physical_error_rate,rounds,shots
+low-error-distance-3,repetition_code,3,0.001,3,32
+low-error-distance-5,repetition_code,5,0.001,3,32
+higher-error-distance-3,repetition_code,3,0.01,3,32
+higher-error-distance-5,repetition_code,5,0.01,3,32

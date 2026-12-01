@@ -3,6 +3,9 @@
 These examples show how to inspect an EQO deployment using the remote CLI or
 Python client. They are intended for the December 4 internal training dry run.
 
+The central scientific exercise is the [shared task](../shared-task/): teams
+use the same QEC sweep and compare what its evidence can support.
+
 ## Choose an example
 
 - [Remote CLI walkthrough](cli/README.md): configure a named endpoint profile,

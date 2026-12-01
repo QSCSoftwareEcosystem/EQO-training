@@ -1,0 +1,46 @@
+# Participant checklist and acceptance notes
+
+## Before the session
+
+- [ ] I received the approved EQO Workbench URL and my own account details
+      through the designated secure channel.
+- [ ] I can reach the Workbench from the intended network/browser.
+- [ ] I know who to contact if sign-in or access fails.
+- [ ] I understand this is a dry run and will not submit hardware work.
+- [ ] If CLI or Python access is offered, I received the approved installation
+      instructions and authentication method separately.
+
+## During the session
+
+- [ ] I can sign in and identify the active EQO environment.
+- [ ] I can find Tools and inspect the OpenQEvo Trotter workflow guidance.
+- [ ] I can find Compose and understand the workflow's declared input and
+      expected output types.
+- [ ] I can identify the readiness state before any submission.
+- [ ] I can find the run and understand its visible state.
+- [ ] I can find the output circuit and its provenance report in Artifacts.
+- [ ] I understand that EQO governs an admitted operation and records its
+      inputs/results; it does not replace the scientific package.
+- [ ] I understand that simulated/local evidence does not establish hardware
+      execution or facility acceptance.
+- [ ] If remote CLI/Python was tested, I could connect as myself without
+      placing credentials in a notebook, command line, or shared document.
+
+## Feedback
+
+1. Which step was hardest to understand?
+2. At what point did you feel unsure whether it was safe to proceed?
+3. Could you tell what was ready, blocked, or simulated?
+4. Could you find your run and its artifacts without help?
+5. Which interface would you use first: Workbench, CLI, or Python? Why?
+6. What should change before the first live training?
+
+## Participant acceptance record
+
+| Participant (optional) | Sign-in | Find workflow | Understand readiness | Find artifacts | Access issue / feedback |
+|---|---|---|---|---|---|
+| | Pending | Pending | Pending | Pending | |
+| | Pending | Pending | Pending | Pending | |
+| | Pending | Pending | Pending | Pending | |
+| | Pending | Pending | Pending | Pending | |
+

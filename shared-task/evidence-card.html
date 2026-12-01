@@ -1,0 +1,267 @@
+---
+layout: default
+title: Evidence card
+description: "Fill in your team's EQO shared-task evidence card and export it as Markdown."
+---
+<p class="page-context"><a href="./">Shared task</a> · One card per team</p>
+<h1>Evidence card</h1>
+<p class="lede">Fill this in as your team works. When you finish, create the card and copy or download it as Markdown, then hand it in the way your facilitator asks.</p>
+<p class="task-note">Your answers are saved only in this browser, so a reload won’t lose them. Nothing is sent anywhere. Don’t enter credentials, tokens, private artifact contents, or personal information.</p>
+
+<form id="evidence-form" class="card-form" aria-labelledby="form-title" novalidate>
+  <h2 id="form-title" class="visually-hidden">Team evidence card</h2>
+
+  <fieldset>
+    <legend>Team and workflow</legend>
+    <div class="field">
+      <label for="team">Team <span aria-hidden="true">*</span></label>
+      <input id="team" name="team" type="text" required autocomplete="off" aria-describedby="team-error">
+      <p id="team-error" class="field-error" hidden>Enter your team name so the facilitator can tell the cards apart.</p>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="run_id">Run ID (if observed)</label>
+        <input id="run_id" name="run_id" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="workflow">Workflow ID and version</label>
+        <input id="workflow" name="workflow" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="workflow-hint">
+        <p id="workflow-hint" class="field-hint">As shown in Composer, for example <code>chatqec-threshold-sweep</code> and its version.</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Before inspection</legend>
+    <div class="field">
+      <label for="expectation">Our expectation</label>
+      <textarea id="expectation" name="expectation" rows="3" aria-describedby="expectation-hint"></textarea>
+      <p id="expectation-hint" class="field-hint">Write this before you look at the run output.</p>
+    </div>
+    <div class="field">
+      <label for="chatqec">ChatQEC status/result and cited source</label>
+      <textarea id="chatqec" name="chatqec" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="knowledge">Knowledge source title or record</label>
+      <input id="knowledge" name="knowledge" type="text" autocomplete="off">
+    </div>
+  </fieldset>
+
+  <section class="form-section" aria-labelledby="path-title">
+    <h2 id="path-title">EQO path</h2>
+    <p class="field-hint">For each area, record what you saw and whether it passed, was blocked, or was unavailable.</p>
+    <div id="areas"></div>
+  </section>
+
+  <section class="form-section" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">Evidence</h2>
+    <p class="field-hint">Copy only the observed rows and sample counts from the <code>qhpc.qec-threshold-sweep@1</code> artifact. Leave a field blank if it is not reported; don’t estimate it from a plot.</p>
+    <div id="rows"></div>
+  </section>
+
+  <fieldset>
+    <legend>Claim review</legend>
+    <div class="field">
+      <label for="supported">One claim this evidence supports</label>
+      <textarea id="supported" name="supported" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="unsupported">One claim it does not support</label>
+      <textarea id="unsupported" name="unsupported" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="limits">Why the sample or design limits the conclusion</label>
+      <textarea id="limits" name="limits" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="next">Next experiment we recommend</label>
+      <textarea id="next" name="next" rows="3"></textarea>
+    </div>
+    <div class="field">
+      <label for="confusing">Most confusing EQO step or message</label>
+      <textarea id="confusing" name="confusing" rows="3"></textarea>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button class="button button-primary" type="submit">Create evidence card</button>
+    <button class="button button-quiet" type="button" id="clear">Clear form</button>
+    <p id="save-status" class="field-hint" role="status"></p>
+  </div>
+</form>
+
+<section id="result" class="card-result" aria-labelledby="result-title" hidden>
+  <h2 id="result-title" tabindex="-1">Your evidence card</h2>
+  <p class="field-hint">This is the Markdown your facilitator receives. You can still edit the form above and create it again.</p>
+  <label class="visually-hidden" for="markdown">Evidence card as Markdown</label>
+  <textarea id="markdown" rows="16" readonly></textarea>
+  <div class="form-actions">
+    <button class="button button-primary" type="button" id="copy">Copy Markdown</button>
+    <button class="button button-quiet" type="button" id="download">Download .md file</button>
+    <p id="result-status" class="field-hint" role="status"></p>
+  </div>
+</section>
+
+<p class="field-hint">Prefer a plain template? Use the <a href="observation-sheet.html">Markdown evidence card</a>.</p>
+
+<script>
+(() => {
+  const AREAS = [
+    'Overview / deployment status',
+    'Tools / admitted operation',
+    'Composer / workflow and readiness',
+    'Knowledge / source record',
+    'ChatQEC / status or cited answer',
+    'Data / design manifest',
+    'Runs / run state',
+    'Artifacts / result and plot',
+    'CLI or Python / independent read',
+  ];
+  const STATUSES = ['Pass', 'Blocked', 'Unavailable'];
+  const ROW_FIELDS = [
+    ['distance', 'Code distance', 'numeric'],
+    ['p', 'Physical error rate', 'decimal'],
+    ['rounds', 'Rounds', 'numeric'],
+    ['shots', 'Shots', 'numeric'],
+    ['observed', 'Observed errors/rate', 'text'],
+    ['source', 'Artifact source', 'text'],
+  ];
+  const ROWS = 4;
+  const KEY = 'eqo-evidence-card-v1';
+
+  const form = document.getElementById('evidence-form');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  document.getElementById('areas').innerHTML = AREAS.map((area, i) => `
+    <fieldset class="area">
+      <legend>${esc(area)}</legend>
+      <div class="status-options">
+        ${STATUSES.map((s) => `<label><input type="radio" name="area${i}_status" value="${s}"> ${s}</label>`).join('')}
+      </div>
+      <div class="field">
+        <label for="area${i}_obs">What we observed</label>
+        <input id="area${i}_obs" name="area${i}_obs" type="text" autocomplete="off">
+      </div>
+    </fieldset>`).join('');
+
+  document.getElementById('rows').innerHTML = Array.from({ length: ROWS }, (_, r) => `
+    <fieldset class="condition">
+      <legend>Observed row ${r + 1}</legend>
+      <div class="condition-grid">
+        ${ROW_FIELDS.map(([key, label, mode]) => `
+          <div class="field">
+            <label for="row${r}_${key}">${label}</label>
+            <input id="row${r}_${key}" name="row${r}_${key}" type="text" autocomplete="off"${mode === 'text' ? '' : ` inputmode="${mode}"`}>
+          </div>`).join('')}
+      </div>
+    </fieldset>`).join('');
+
+  // Draft persistence: this browser only.
+  const saveStatus = document.getElementById('save-status');
+  const read = () => Object.fromEntries(new FormData(form));
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(read()));
+      saveStatus.textContent = 'Draft saved in this browser.';
+    } catch {
+      saveStatus.textContent = 'This browser can’t save a draft. Create the card before closing the tab.';
+    }
+  };
+  try {
+    const draft = JSON.parse(localStorage.getItem(KEY) || '{}');
+    for (const [name, value] of Object.entries(draft)) {
+      const el = form.elements.namedItem(name);
+      if (el) el.value = value;
+    }
+  } catch { /* no draft available */ }
+  form.addEventListener('input', save);
+
+  // Team is the only required field.
+  const team = form.elements.team;
+  const teamError = document.getElementById('team-error');
+  const setTeamError = (on) => {
+    teamError.hidden = !on;
+    team.toggleAttribute('aria-invalid', on);
+  };
+  team.addEventListener('input', () => { if (team.value.trim()) setTeamError(false); });
+  team.addEventListener('blur', () => { if (team.dataset.touched) setTeamError(!team.value.trim()); });
+  team.addEventListener('change', () => { team.dataset.touched = '1'; });
+
+  const cell = (s) => (s || '').trim().replace(/\s*\n\s*/g, ' ').replace(/\|/g, '\\|');
+  const block = (s) => (s || '').trim();
+
+  const toMarkdown = (d) => {
+    const lines = [
+      '# Shared-task evidence card', '',
+      `**Team:** ${block(d.team)}`, '',
+      `**Run ID (if observed):** ${block(d.run_id)}`, '',
+      `**Workflow ID and version:** ${block(d.workflow)}`, '',
+      '## Before inspection', '',
+      `**Our expectation:** ${block(d.expectation)}`, '',
+      `**ChatQEC status/result and cited source:** ${block(d.chatqec)}`, '',
+      `**Knowledge source title or record:** ${block(d.knowledge)}`, '',
+      '## EQO path', '',
+      '| Area | What we observed | Pass / blocked / unavailable |',
+      '|---|---|---|',
+      ...AREAS.map((a, i) => `| ${a} | ${cell(d[`area${i}_obs`])} | ${cell(d[`area${i}_status`])} |`),
+      '', '## Evidence', '',
+      '| Code distance | Physical error rate | Rounds | Shots | Observed errors/rate | Artifact source |',
+      '|---:|---:|---:|---:|---|---|',
+      ...Array.from({ length: ROWS }, (_, r) => `| ${ROW_FIELDS.map(([k]) => cell(d[`row${r}_${k}`])).join(' | ')} |`),
+      '', '## Claim review', '',
+      `**One claim this evidence supports:** ${block(d.supported)}`, '',
+      `**One claim it does not support:** ${block(d.unsupported)}`, '',
+      `**Why the sample/design limits the conclusion:** ${block(d.limits)}`, '',
+      `**Next experiment we recommend:** ${block(d.next)}`, '',
+      `**Most confusing EQO step or message:** ${block(d.confusing)}`, '',
+    ];
+    return lines.join('\n');
+  };
+
+  const result = document.getElementById('result');
+  const output = document.getElementById('markdown');
+  const resultStatus = document.getElementById('result-status');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!team.value.trim()) {
+      setTeamError(true);
+      team.focus();
+      return;
+    }
+    output.value = toMarkdown(read());
+    resultStatus.textContent = '';
+    result.hidden = false;
+    document.getElementById('result-title').focus();
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+      resultStatus.textContent = 'Copied to the clipboard.';
+    } catch {
+      output.select();
+      resultStatus.textContent = 'Couldn’t copy automatically. The text is selected: press Ctrl+C (⌘C on a Mac).';
+    }
+  });
+
+  document.getElementById('download').addEventListener('click', () => {
+    const slug = team.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'team';
+    const url = URL.createObjectURL(new Blob([output.value], { type: 'text/markdown' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `evidence-card-${slug}.md` });
+    a.click();
+    URL.revokeObjectURL(url);
+    resultStatus.textContent = `Downloaded evidence-card-${slug}.md.`;
+  });
+
+  document.getElementById('clear').addEventListener('click', () => {
+    if (!confirm('Clear every field on this card? This can’t be undone.')) return;
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch { /* nothing stored */ }
+    setTeamError(false);
+    result.hidden = true;
+    saveStatus.textContent = 'Form cleared.';
+  });
+})();
+</script>

@@ -61,5 +61,6 @@ read-only cross-check. Otherwise continue with the Workbench evidence.
 
 ## Submission
 
-Complete one [evidence card](observation-sheet.md) per team. Do not include
+Complete one [evidence card](evidence-card.html) per team, online or with the
+[Markdown template](observation-sheet.md). Do not include
 passwords, tokens, private artifacts, or personal information.

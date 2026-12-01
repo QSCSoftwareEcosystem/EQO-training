@@ -1,5 +1,8 @@
 # Shared-task evidence card
 
+You can also fill in this card [online](evidence-card.html) and export it as
+Markdown.
+
 **Team:**
 **Run ID (if observed):**
 **Workflow ID and version:**

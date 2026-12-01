@@ -18,12 +18,13 @@
 ## During the session
 
 - [ ] I can sign in and identify the active EQO environment.
-- [ ] I can find Tools and inspect the OpenQEvo Trotter workflow guidance.
-- [ ] I can find Compose and understand the workflow's declared input and
-      expected output types.
+- [ ] I can find the threshold-sweep operation in Tools.
+- [ ] I can open `chatqec-threshold-sweep` in Composer and record its version,
+      fixed conditions, and typed result and plot outputs.
 - [ ] I can identify the readiness state before any submission.
-- [ ] I can find the run and understand its visible state.
-- [ ] I can find the output circuit and its provenance report in Artifacts.
+- [ ] I can find the shared run and understand its visible state.
+- [ ] I can find the `qhpc.qec-threshold-sweep@1` result artifact and its
+      provenance in Artifacts.
 - [ ] I understand that EQO governs an admitted operation and records its
       inputs/results; it does not replace the scientific package.
 - [ ] I understand that simulated/local evidence does not establish hardware

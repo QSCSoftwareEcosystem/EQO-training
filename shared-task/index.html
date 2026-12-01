@@ -1,46 +1,23 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="color-scheme" content="light">
-    <meta name="theme-color" content="#F4F7F8">
-    <meta name="description" content="EQO shared scientific task: decide what a bounded repetition-code sweep can support.">
-    <title>Shared Task · EQO-QSC Training</title>
-    <link rel="stylesheet" href="../styles.css">
-    <style>
-      .task-page { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-      .task-nav { margin-bottom: 2.5rem; }
-      .task-nav a, .task-links a { color: #8f1c2a; }
-      .task-kicker { color: #8f1c2a; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-      .task-page h1 { max-width: 760px; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.02; margin: .6rem 0 1.2rem; }
-      .task-question { border-left: 4px solid #a51e2d; padding: .4rem 0 .4rem 1.25rem; font-size: 1.25rem; line-height: 1.6; }
-      .task-page h2 { margin-top: 2.5rem; }
-      .task-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin-top: 1rem; }
-      .task-links a { display: block; padding: 1rem; border: 1px solid #d7dfe3; border-radius: 8px; background: white; text-decoration: none; font-weight: 700; }
-      .task-links a:hover { border-color: #a51e2d; }
-      .task-note { padding: 1rem 1.2rem; background: #edf2f3; border-radius: 8px; line-height: 1.6; }
-    </style>
-  </head>
-  <body>
-    <main class="task-page">
-      <nav class="task-nav"><a href="../">← EQO-QSC Training</a></nav>
-      <p class="task-kicker">December 4 · Shared scientific task</p>
-      <h1>Do these results support a threshold claim?</h1>
-      <p class="task-question">A bounded repetition-code sweep compares distances 3 and 5 at two physical error rates. What can the observed data support, and is it enough to claim a threshold?</p>
-      <p>Work as one team from the same EQO environment and evidence. Explore ChatQEC, Knowledge, Tools, Composer, Data, Runs, and Artifacts. Use the optional read-only CLI or Python client to cross-check workflow and run metadata.</p>
-      <h2>Task packet</h2>
-      <div class="task-links">
-        <a href="participant-brief.md">Participant brief</a>
-        <a href="facilitator-guide.md">Facilitator guide</a>
-        <a href="observation-sheet.md">Evidence card</a>
-        <a href="operator-preflight.md">Operator preflight</a>
-        <a href="data/design-manifest.csv">Design manifest (conditions only)</a>
-        <a href="README.md">Task overview</a>
-      </div>
-      <h2>Scientific boundary</h2>
-      <p class="task-note">The published workflow samples two distances, two error rates, and 32 shots per condition. Treat the run artifact as empirical evidence for those conditions. Do not infer or claim a threshold from this bounded sweep. No hardware or facility-scheduler work is part of this dry run.</p>
-      <p><a href="../agenda.html">View the two-hour agenda →</a></p>
-    </main>
-  </body>
-</html>
+---
+layout: default
+title: Shared task
+description: "EQO shared scientific task: decide what a bounded repetition-code sweep can support."
+---
+<p class="page-context">December 4 · Shared scientific task</p>
+<h1>Do these results support a threshold claim?</h1>
+<p class="task-question">A bounded repetition-code sweep compares distances 3 and 5 at two physical error rates. What can the observed data support, and is it enough to claim a threshold?</p>
+<p>Work as one team from the same EQO environment and evidence. Explore ChatQEC, Knowledge, Tools, Composer, Data, Runs, and Artifacts. Use the optional read-only CLI or Python client to cross-check workflow and run metadata.</p>
+
+<h2>Task packet</h2>
+<ul class="task-links">
+  <li><a href="participant-brief.html"><strong>Participant brief</strong><span>The challenge, team roles, and steps.</span></a></li>
+  <li><a href="evidence-card.html"><strong>Evidence card</strong><span>Fill in your team’s card online, then copy or download it.</span></a></li>
+  <li><a href="overview.html"><strong>Task overview</strong><span>Why this task, what teams turn in, safety rules.</span></a></li>
+  <li><a href="data/design-manifest.csv"><strong>Design manifest</strong><span>The four planned conditions (CSV). No measured data.</span></a></li>
+  <li><a href="facilitator-guide.html"><strong>Facilitator guide</strong><span>For the session facilitator.</span></a></li>
+  <li><a href="operator-preflight.html"><strong>Operator preflight</strong><span>For the operator before the session.</span></a></li>
+</ul>
+
+<h2>Scientific boundary</h2>
+<p class="task-note">The published workflow samples two distances, two error rates, and 32 shots per condition. Treat the run artifact as empirical evidence for those conditions. Do not infer or claim a threshold from this bounded sweep. No hardware or facility-scheduler work is part of this dry run.</p>
+<p><a href="../agenda.html">View the two-hour agenda</a></p>

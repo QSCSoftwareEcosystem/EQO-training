@@ -1,3 +1,7 @@
+---
+permalink: /shared-task/overview.html
+title: Task overview
+---
 # Shared task: Is this evidence enough to claim a threshold?
 
 ## The scientific question

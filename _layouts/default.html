@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#F4F7F8">
+    {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
+    <title>{% if page.title %}{{ page.title | strip_html }} · {% endif %}EQO-QSC Training</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23131E29'/%3E%3Ccircle cx='30' cy='29' r='17' fill='none' stroke='white' stroke-width='7'/%3E%3Cpath d='M41 41 53 53' stroke='%23AA1E2E' stroke-width='7' stroke-linecap='square'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="EQO-QSC Training home">
+        <img class="qsc-logo" src="{{ '/assets/qsc-logo.png' | relative_url }}" alt="Quantum Science Center" width="600" height="200">
+        <span class="wordmark-divider" aria-hidden="true"></span>
+        <span><span class="wordmark-product">EQO-QSC</span><span class="wordmark-muted">TRAINING</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="{{ '/agenda.html' | relative_url }}">Agenda</a>
+        <a href="{{ '/shared-task/' | relative_url }}">Shared task</a>
+        <a class="nav-cta" href="{{ '/participant-checklist.html' | relative_url }}">Get prepared</a>
+      </nav>
+    </header>
+
+    <main id="main" class="page wrap">
+      <article class="prose">
+        {{ content }}
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner"><a class="wordmark footer-wordmark" href="{{ '/' | relative_url }}" aria-label="EQO-QSC Training home"><img class="qsc-logo" src="{{ '/assets/qsc-logo-white.png' | relative_url }}" alt="" width="600" height="200"><span class="wordmark-divider" aria-hidden="true"></span><span><span class="wordmark-product">EQO-QSC</span><span class="wordmark-muted">TRAINING</span></span></a><p>Training materials · December 4, 2026</p><a class="footer-link" href="{{ '/agenda.html' | relative_url }}">Full agenda</a></div>
+    </footer>
+  </body>
+</html>

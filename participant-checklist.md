@@ -8,10 +8,13 @@
 - [ ] I received the approved EQO Workbench URL and my own account details
       through the designated secure channel.
 - [ ] I can reach the Workbench from the intended network/browser.
+- [ ] I can join the online meeting and keep the shared screen and my own
+      Workbench window open side by side.
 - [ ] I know who to contact if sign-in or access fails.
 - [ ] I understand this is a dry run and will not submit hardware work.
 - [ ] If CLI or Python access is offered, I received the approved installation
-      instructions and authentication method separately.
+      instructions and authentication method separately, and installed the
+      client before the session day.
 - [ ] If remote client examples are offered, I can open the [CLI, Python, and
       Jupyter example guide](examples/).
 

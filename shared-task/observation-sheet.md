@@ -3,7 +3,7 @@
 You can also fill in this card [online](evidence-card.html) and export it as
 Markdown.
 
-**Team:**
+**Participant initials:**
 **Run ID (if observed):**
 **Workflow ID and version:**
 

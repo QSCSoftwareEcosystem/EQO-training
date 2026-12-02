@@ -1,6 +1,6 @@
 # EQO shared scientific task
 
-Teams use the same bounded QEC sweep to answer: **what can the observed data
+Participants use the same bounded QEC sweep to answer: **what can the observed data
 support, and is it enough to claim a threshold?**
 
 - [Participant brief](participant-brief.md)

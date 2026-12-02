@@ -1,22 +1,22 @@
 ---
 layout: default
 title: Evidence card
-description: "Fill in your team's EQO shared-task evidence card and export it as Markdown."
+description: "Fill in your own EQO shared-task evidence card and export it as Markdown."
 ---
-<p class="page-context"><a href="./">Shared task</a> · One card per team</p>
+<p class="page-context"><a href="./">Shared task</a> · Your own card</p>
 <h1>Evidence card</h1>
-<p class="lede">Fill this in as your team works. When you finish, create the card and copy or download it as Markdown, then hand it in the way your facilitator asks.</p>
+<p class="lede">Fill this in as you work through the task. When you finish, create the card and copy or download it as Markdown. Send it if your facilitator asks; in the debrief, the facilitator fills in one shared card with the group.</p>
 <p class="task-note">Your answers are saved only in this browser, so a reload won’t lose them. Nothing is sent anywhere. Don’t enter credentials, tokens, private artifact contents, or personal information.</p>
 
 <form id="evidence-form" class="card-form" aria-labelledby="form-title" novalidate>
-  <h2 id="form-title" class="visually-hidden">Team evidence card</h2>
+  <h2 id="form-title" class="visually-hidden">Your evidence card</h2>
 
   <fieldset>
-    <legend>Team and workflow</legend>
+    <legend>You and the workflow</legend>
     <div class="field">
-      <label for="team">Team <span aria-hidden="true">*</span></label>
+      <label for="team">Your initials <span aria-hidden="true">*</span></label>
       <input id="team" name="team" type="text" required autocomplete="off" aria-describedby="team-error">
-      <p id="team-error" class="field-error" hidden>Enter your team name so the facilitator can tell the cards apart.</p>
+      <p id="team-error" class="field-error" hidden>Enter your initials so the facilitator can tell the cards apart.</p>
     </div>
     <div class="field-row">
       <div class="field">
@@ -93,7 +93,7 @@ description: "Fill in your team's EQO shared-task evidence card and export it as
 
 <section id="result" class="card-result" aria-labelledby="result-title" hidden>
   <h2 id="result-title" tabindex="-1">Your evidence card</h2>
-  <p class="field-hint">This is the Markdown your facilitator receives. You can still edit the form above and create it again.</p>
+  <p class="field-hint">This is the Markdown to send if your facilitator asks for it. You can still edit the form above and create it again.</p>
   <label class="visually-hidden" for="markdown">Evidence card as Markdown</label>
   <textarea id="markdown" rows="16" readonly></textarea>
   <div class="form-actions">
@@ -194,7 +194,7 @@ description: "Fill in your team's EQO shared-task evidence card and export it as
   const toMarkdown = (d) => {
     const lines = [
       '# Shared-task evidence card', '',
-      `**Team:** ${block(d.team)}`, '',
+      `**Participant initials:** ${block(d.team)}`, '',
       `**Run ID (if observed):** ${block(d.run_id)}`, '',
       `**Workflow ID and version:** ${block(d.workflow)}`, '',
       '## Before inspection', '',
@@ -247,7 +247,7 @@ description: "Fill in your team's EQO shared-task evidence card and export it as
   });
 
   document.getElementById('download').addEventListener('click', () => {
-    const slug = team.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'team';
+    const slug = team.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'participant';
     const url = URL.createObjectURL(new Blob([output.value], { type: 'text/markdown' }));
     const a = Object.assign(document.createElement('a'), { href: url, download: `evidence-card-${slug}.md` });
     a.click();

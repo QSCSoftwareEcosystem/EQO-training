@@ -33,9 +33,13 @@ workflow with a different one.
 
 ## Run-of-show inside the task
 
-1. Ask teams to write their expectation before showing result rows.
-2. Have one team check ChatQEC and another check Knowledge; then exchange
-   sources and questions.
+The session is online and participants work individually. For block-by-block
+timing, chat prompts, and polls, use the [run sheet](run-sheet.md).
+
+1. Ask participants to post their expectation in the chat before showing
+   result rows.
+2. Ask half the participants to start with ChatQEC and half with Knowledge;
+   then have them post sources and questions in the chat.
 3. Ask participants to trace the single admitted operation in Tools and the
    workflow/output handles in Composer.
 4. Check Data for the design manifest. Its contents specify conditions only;
@@ -49,8 +53,9 @@ workflow with a different one.
    workflow/run and Python [inspect_run.py](../examples/python/inspect_run.py)
    to inspect artifact metadata. See the [CLI walkthrough](../examples/cli/README.md).
    The client path is read-only; use the Workbench for ChatQEC Q&A.
-8. Compare each team's supported claim, unsupported claim, and proposed next
-   study.
+8. In the debrief, collect participants' supported claims, unsupported claims,
+   and proposed next studies from the chat, and fill in one shared evidence
+   card on screen.
 
 ## ChatQEC prompt
 

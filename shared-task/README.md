@@ -11,8 +11,8 @@ two physical error rates. The plot appears to suggest that larger distance
 helps. **What can this run actually support, and what additional evidence
 would be needed to make a threshold claim?**
 
-All teams use the same task design, workflow, deployment, and success criteria.
-They compare their reasoning and evidence—not speed or a single “winning”
+All participants use the same task design, workflow, deployment, and success
+criteria. They work individually in an online session and compare their reasoning and evidence—not speed or a single “winning”
 number.
 
 ## Why this is a useful EQO task
@@ -36,7 +36,8 @@ EQO run artifact or a prepared run artifact. Do not invent or pre-fill results.
 
 ## Shared task outputs
 
-Each team turns in one short evidence card with:
+The group produces one shared evidence card in the debrief (participants may
+also keep their own) with:
 
 1. Its initial expectation and one ChatQEC or Knowledge source.
 2. The published workflow ID/version and the readiness decision.

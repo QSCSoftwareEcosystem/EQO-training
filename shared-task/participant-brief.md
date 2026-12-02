@@ -3,7 +3,7 @@
 ## Challenge
 
 An EQO workflow has sampled a repetition-code model at two code distances and
-two physical error rates. A teammate says, “The distance-five curve looks
+two physical error rates. A colleague says, “The distance-five curve looks
 better, so we've demonstrated that we are below threshold.” Decide whether
 that conclusion is justified.
 
@@ -11,10 +11,16 @@ Your job is to assemble a defensible answer from EQO evidence. You are not
 being graded on obtaining a particular error rate. Different finite samples
 may vary.
 
-## Work as one shared task
+## How the online session works
 
-Use the same prepared EQO environment and task manifest as the other teams.
-Assign four rotating roles so everyone sees more than one area:
+Everyone works individually, from their own Workbench account, on the same
+prepared EQO environment and task manifest. The facilitator shares their
+screen to introduce each step; then you work on your own and post short
+answers in the meeting chat. The operator runs or opens the single shared run
+on screen, so everyone inspects the same run ID.
+
+The facilitator may ask you to take one of these lenses and report on it in
+the debrief. Work through the whole task either way:
 
 - **Scientific questioner:** ask ChatQEC what a threshold claim means and
   identify assumptions; then verify a relevant concept in Knowledge.
@@ -26,13 +32,13 @@ Assign four rotating roles so everyone sees more than one area:
 - **Reproducibility reviewer:** use CLI or Python read-only commands, if the
   client is available, to independently find the same workflow/run metadata.
 
-Rotate roles after the first pass if time allows. Compare reasoning across
-teams at the end.
+At the end, the whole group compares conclusions.
 
 ## Steps
 
-1. **Form an expectation.** Before looking at the output, write what you expect
-   when code distance changes while the physical error rate is held fixed.
+1. **Form an expectation.** Before looking at the output, post in the chat what
+   you expect when code distance changes while the physical error rate is held
+   fixed.
 2. **Ask and verify.** Use ChatQEC to ask what a threshold means and what
    evidence supports it. Search Knowledge for “below-threshold scaling” or
    “repetition code threshold.” Record a citation or source title.
@@ -52,8 +58,9 @@ teams at the end.
 7. **Answer the challenge.** State what the sample supports, what it does not
    establish, and which follow-up experiment would help. Keep the same-
    physical-error-rate comparisons separate.
-8. **Compare reports.** Share evidence cards. Discuss how provenance, readiness,
-   and citations changed your confidence in the conclusion.
+8. **Compare conclusions.** In the debrief, post your supported claim,
+   unsupported claim, and next experiment in the chat. Discuss how provenance,
+   readiness, and citations changed your confidence in the conclusion.
 
 If remote client access is ready, use the [CLI walkthrough](../examples/cli/README.md)
 or [Python run-inspection script](../examples/python/inspect_run.py) for the
@@ -61,6 +68,8 @@ read-only cross-check. Otherwise continue with the Workbench evidence.
 
 ## Submission
 
-Complete one [evidence card](evidence-card.html) per team, online or with the
-[Markdown template](observation-sheet.md). Do not include
-passwords, tokens, private artifacts, or personal information.
+Keep your own [evidence card](evidence-card.html) as you work, online or with
+the [Markdown template](observation-sheet.md), and send it if the facilitator
+asks. During the debrief the facilitator fills in one shared card with the
+group. Do not include passwords, tokens, private artifacts, or personal
+information.

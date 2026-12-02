@@ -34,6 +34,26 @@ intended answer, the ChatQEC prompt, and the fallback table.
   sheet in separate tabs.
 - Have the poll and the ChatQEC prompt ready to paste.
 
+## Timing log
+
+This session is a dry run. Ask one person to fill in the actual times as the
+session runs, so the timings can be adjusted for the real training.
+
+| Planned | Block | Actual start | Actual end | Notes |
+|---|---|---|---|---|
+| 10:00–10:05 | Welcome and boundaries | | | |
+| 10:05–10:17 | Sign in and map EQO | | | |
+| 10:17–10:27 | Expectation, ChatQEC, Knowledge | | | |
+| 10:27–10:40 | Inspect the workflow | | | |
+| 10:40–10:45 | Go/no-go | | | |
+| 10:45–10:57 | Generate or select evidence | | | |
+| 10:57–11:15 | Compare design, run, and artifacts | | | |
+| 11:15–11:25 | CLI/Python cross-check | | | |
+| 11:25–11:40 | Compare conclusions | | | |
+| 11:40–11:47 | Recovery and feedback | | | |
+| 11:47–11:50 | Close | | | |
+| 11:50–12:00 | Buffer | | | |
+
 ## Block by block
 
 ### 10:00–10:05 · Welcome and boundaries

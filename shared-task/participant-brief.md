@@ -1,5 +1,8 @@
 # Participant brief
 
+This session is a dry run. Do the task below as a participant would, and
+carry out your [dry-run assignment](dry-run.md) alongside it.
+
 ## Challenge
 
 An EQO workflow has sampled a repetition-code model at two code distances and

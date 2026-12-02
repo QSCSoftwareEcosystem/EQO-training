@@ -224,9 +224,10 @@ h2 { margin-block-end: 0; color: var(--ink); font-size: clamp(1.7rem, 1.2rem + 1
 .field-error { margin: 0; color: var(--qsc-red); font-size: 14px; font-weight: 600; }
 .field-error::before { content: "Required: "; }
 .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 20px; }
-.card-form input[type="text"], .card-form textarea, .card-result textarea { inline-size: 100%; min-block-size: 46px; padding: 10px 12px; border: 1px solid #767676; border-radius: 6px; color: var(--ink); background: var(--surface); font: inherit; font-size: max(1rem, 1em); line-height: 1.5; }
+.card-form input[type="text"], .card-form select, .card-form textarea, .card-result textarea { inline-size: 100%; min-block-size: 46px; padding: 10px 12px; border: 1px solid #767676; border-radius: 6px; color: var(--ink); background: var(--surface); font: inherit; font-size: max(1rem, 1em); line-height: 1.5; }
 .card-form textarea { resize: vertical; }
-.card-form input:focus-visible, .card-form textarea:focus-visible, .card-result textarea:focus-visible, .card-form input[type="radio"]:focus-visible, .button:focus-visible { outline: 3px solid var(--force-blue); outline-offset: 2px; }
+.add-finding { margin-block-start: 16px; cursor: pointer; font-family: inherit; }
+.card-form input:focus-visible, .card-form select:focus-visible, .card-form textarea:focus-visible, .card-result textarea:focus-visible, .card-form input[type="radio"]:focus-visible, .button:focus-visible { outline: 3px solid var(--force-blue); outline-offset: 2px; }
 .card-form [aria-invalid] { border-color: var(--qsc-red); box-shadow: 0 0 0 1px var(--qsc-red); }
 .card-form .area, .card-form .condition { margin-block-start: 16px; padding: 16px 18px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .area legend, .condition legend { float: left; inline-size: 100%; margin-block-end: 10px; padding: 0; }

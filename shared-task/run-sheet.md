@@ -22,6 +22,9 @@ intended answer, the ChatQEC prompt, and the fallback table.
 - Every participant has tested sign-in to the Workbench.
 - Anyone who will use the CLI or Python client has installed it and run
   `eqo remote status`. Nobody installs during the session.
+- Give each person one of the six [dry-run assignments](dry-run.md)
+  (E1–E3 for training evaluators, D1–D3 for developers). D2 testers install
+  the client today and tell you their OS.
 - Decide which participants take which lens (see the
   [participant brief](participant-brief.md)), so you can name them in the
   debrief.
@@ -36,8 +39,9 @@ intended answer, the ChatQEC prompt, and the fallback table.
 
 ## Timing log
 
-This session is a dry run. Ask one person to fill in the actual times as the
-session runs, so the timings can be adjusted for the real training.
+This session is a dry run. The E1 evaluator (see the
+[dry-run assignments](dry-run.md)) fills in the actual times as the session
+runs, so the timings can be adjusted for the real training.
 
 | Planned | Block | Actual start | Actual end | Notes |
 |---|---|---|---|---|
@@ -137,6 +141,8 @@ session runs, so the timings can be adjusted for the real training.
 
 - Summarize the readiness decision and assign owners for open issues.
 - Download the shared evidence card as Markdown.
+- Remind everyone to send their [findings report](findings.html) by the end of
+  the day.
 
 ### 11:50–12:00 · Buffer
 

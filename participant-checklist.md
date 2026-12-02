@@ -2,6 +2,8 @@
 
 ## Before the session
 
+- [ ] I know my [dry-run assignment](shared-task/dry-run.md) and have read
+      what to prepare for it.
 - [ ] I have opened the [shared task brief](shared-task/participant-brief.md)
       and understand that the task compares evidence rather than racing for a
       particular result.

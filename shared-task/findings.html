@@ -1,0 +1,227 @@
+---
+layout: default
+title: Findings report
+description: "Dry-run findings report for EQO training evaluators and testers."
+---
+<p class="page-context"><a href="dry-run.html">Dry-run assignments</a> · Your findings</p>
+<h1>Findings report</h1>
+<p class="lede">Record each problem or idea as you find it. At the end, create the report, then copy or download it and send it to the facilitator by the end of the day.</p>
+<p class="task-note">Your report is saved only in this browser, so a reload won’t lose it. Nothing is sent anywhere. Don’t include passwords, tokens, internal hostnames, or private artifact contents.</p>
+
+<form id="findings-form" class="card-form" aria-labelledby="form-title" novalidate>
+  <h2 id="form-title" class="visually-hidden">Dry-run findings</h2>
+
+  <fieldset>
+    <legend>You</legend>
+    <div class="field-row">
+      <div class="field">
+        <label for="who">Your initials <span aria-hidden="true">*</span></label>
+        <input id="who" name="who" type="text" required autocomplete="off" aria-describedby="who-error">
+        <p id="who-error" class="field-error" hidden>Enter your initials so the facilitator can tell the reports apart.</p>
+      </div>
+      <div class="field">
+        <label for="assignment">Your assignment</label>
+        <select id="assignment" name="assignment">
+          <option value="">Choose…</option>
+          <option>E1 · Timing and pacing</option>
+          <option>E2 · Materials against the real Workbench</option>
+          <option>E3 · Scientific outcome and debrief</option>
+          <option>D1 · Services and readiness states</option>
+          <option>D2 · CLI and Python client</option>
+          <option>D3 · Run, artifacts, and provenance</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <section class="form-section" aria-labelledby="findings-title">
+    <h2 id="findings-title">Findings</h2>
+    <p class="field-hint">One finding per box. Blocker: stops a participant or breaks a safety boundary. Major: wrong or confusing, needs help to get past. Minor: wording or polish. Idea: a suggestion.</p>
+    <div id="findings"></div>
+    <button class="button button-quiet add-finding" type="button" id="add">Add another finding</button>
+  </section>
+
+  <fieldset>
+    <legend>Your assignment</legend>
+    <div class="field">
+      <label for="deliverable">Assignment results</label>
+      <textarea id="deliverable" name="deliverable" rows="6" aria-describedby="deliverable-hint"></textarea>
+      <p id="deliverable-hint" class="field-hint">What your assignment asks you to deliver, for example the timing log, the service state table, or your client results.</p>
+    </div>
+    <div class="field">
+      <label for="top">Most important recommendation for the real training</label>
+      <textarea id="top" name="top" rows="3"></textarea>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button class="button button-primary" type="submit">Create findings report</button>
+    <button class="button button-quiet" type="button" id="clear">Clear report</button>
+    <p id="save-status" class="field-hint" role="status"></p>
+  </div>
+</form>
+
+<section id="result" class="card-result" aria-labelledby="result-title" hidden>
+  <h2 id="result-title" tabindex="-1">Your findings report</h2>
+  <p class="field-hint">Send this Markdown to the facilitator. You can still edit the form above and create it again.</p>
+  <label class="visually-hidden" for="markdown">Findings report as Markdown</label>
+  <textarea id="markdown" rows="16" readonly></textarea>
+  <div class="form-actions">
+    <button class="button button-primary" type="button" id="copy">Copy Markdown</button>
+    <button class="button button-quiet" type="button" id="download">Download .md file</button>
+    <p id="result-status" class="field-hint" role="status"></p>
+  </div>
+</section>
+
+<script>
+(() => {
+  const SEVERITIES = ['Blocker', 'Major', 'Minor', 'Idea'];
+  const KEY = 'eqo-dry-run-findings-v1';
+  const form = document.getElementById('findings-form');
+  const list = document.getElementById('findings');
+  let count = 0;
+
+  const addFinding = () => {
+    const i = count++;
+    const box = document.createElement('fieldset');
+    box.className = 'area finding';
+    box.innerHTML = `
+      <legend>Finding ${i + 1}</legend>
+      <div class="status-options" role="radiogroup" aria-label="Severity of finding ${i + 1}">
+        ${SEVERITIES.map((s) => `<label><input type="radio" name="f${i}_severity" value="${s}"> ${s}</label>`).join('')}
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f${i}_where">Where</label>
+          <input id="f${i}_where" name="f${i}_where" type="text" autocomplete="off" aria-describedby="f${i}_where-hint">
+          <p id="f${i}_where-hint" class="field-hint">Block, page, or service.</p>
+        </div>
+        <div class="field">
+          <label for="f${i}_time">Time (optional)</label>
+          <input id="f${i}_time" name="f${i}_time" type="text" inputmode="numeric" autocomplete="off" aria-describedby="f${i}_time-hint">
+          <p id="f${i}_time-hint" class="field-hint">For example 10:42.</p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f${i}_what">What happened</label>
+        <textarea id="f${i}_what" name="f${i}_what" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label for="f${i}_expected">What you expected</label>
+        <textarea id="f${i}_expected" name="f${i}_expected" rows="2"></textarea>
+      </div>`;
+    list.append(box);
+    return box;
+  };
+
+  // Draft persistence: this browser only.
+  const saveStatus = document.getElementById('save-status');
+  const read = () => Object.fromEntries(new FormData(form));
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ count, values: read() }));
+      saveStatus.textContent = 'Draft saved in this browser.';
+    } catch {
+      saveStatus.textContent = 'This browser can’t save a draft. Create the report before closing the tab.';
+    }
+  };
+  let draft = {};
+  try { draft = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* no draft available */ }
+  const initial = Math.max(1, draft.count || 0);
+  for (let i = 0; i < initial; i++) addFinding();
+  for (const [name, value] of Object.entries(draft.values || {})) {
+    const el = form.elements.namedItem(name);
+    if (el) el.value = value;
+  }
+  form.addEventListener('input', save);
+
+  document.getElementById('add').addEventListener('click', () => {
+    const box = addFinding();
+    save();
+    box.querySelector('input[type="text"]').focus();
+  });
+
+  // Initials are the only required field.
+  const who = form.elements.who;
+  const whoError = document.getElementById('who-error');
+  const setWhoError = (on) => {
+    whoError.hidden = !on;
+    who.toggleAttribute('aria-invalid', on);
+  };
+  who.addEventListener('input', () => { if (who.value.trim()) setWhoError(false); });
+  who.addEventListener('change', () => { who.dataset.touched = '1'; });
+  who.addEventListener('blur', () => { if (who.dataset.touched) setWhoError(!who.value.trim()); });
+
+  const block = (s) => (s || '').trim();
+
+  const toMarkdown = (d) => {
+    const lines = [
+      '# Dry-run findings report', '',
+      `**Initials:** ${block(d.who)}`, '',
+      `**Assignment:** ${block(d.assignment)}`, '',
+      '## Findings', '',
+    ];
+    let n = 0;
+    for (let i = 0; i < count; i++) {
+      const what = block(d[`f${i}_what`]);
+      const where = block(d[`f${i}_where`]);
+      if (!what && !where && !d[`f${i}_severity`]) continue;
+      n++;
+      const time = block(d[`f${i}_time`]);
+      lines.push(
+        `### ${n}. ${d[`f${i}_severity`] || 'Unrated'}${where ? ` · ${where}` : ''}${time ? ` · ${time}` : ''}`, '',
+        `**What happened:** ${what}`, '',
+        `**Expected:** ${block(d[`f${i}_expected`])}`, '',
+      );
+    }
+    if (!n) lines.push('No findings recorded.', '');
+    lines.push(
+      '## Assignment results', '', block(d.deliverable), '',
+      '## Most important recommendation', '', block(d.top), '',
+    );
+    return lines.join('\n');
+  };
+
+  const result = document.getElementById('result');
+  const output = document.getElementById('markdown');
+  const resultStatus = document.getElementById('result-status');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!who.value.trim()) {
+      setWhoError(true);
+      who.focus();
+      return;
+    }
+    output.value = toMarkdown(read());
+    resultStatus.textContent = '';
+    result.hidden = false;
+    document.getElementById('result-title').focus();
+  });
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(output.value);
+      resultStatus.textContent = 'Copied to the clipboard.';
+    } catch {
+      output.select();
+      resultStatus.textContent = 'Couldn’t copy automatically. The text is selected: press Ctrl+C (⌘C on a Mac).';
+    }
+  });
+
+  document.getElementById('download').addEventListener('click', () => {
+    const slug = who.value.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tester';
+    const url = URL.createObjectURL(new Blob([output.value], { type: 'text/markdown' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: `dry-run-findings-${slug}.md` });
+    a.click();
+    URL.revokeObjectURL(url);
+    resultStatus.textContent = `Downloaded dry-run-findings-${slug}.md.`;
+  });
+
+  document.getElementById('clear').addEventListener('click', () => {
+    if (!confirm('Clear the whole report? This can’t be undone.')) return;
+    try { localStorage.removeItem(KEY); } catch { /* nothing stored */ }
+    location.reload();
+  });
+})();
+</script>

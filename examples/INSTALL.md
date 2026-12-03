@@ -8,16 +8,19 @@ Install it before the session day, not during the session.
 
 ## What you need
 
+- The client: download
+  [eqo-client-0.1.0-gad8e668.zip](../downloads/eqo-client-0.1.0-gad8e668.zip).
+  It contains one wheel file, `eqo_client-0.1.0+gad8e668-py3-none-any.whl`.
+
 The session operator sends you these through the approved internal channel:
 
-- The client wheel file, named like `eqo_client-0.1.0+g1234abc-py3-none-any.whl`,
-  and its SHA-256 checksum.
+- The wheel's SHA-256 checksum, so you can check the download.
 - The EQO HTTPS Workbench URL.
 - The pilot CA certificate, if your operating system doesn't already trust it.
 - Your own EQO account details and the support contact.
 
-If you haven't received the wheel and its checksum, don't look for the package
-elsewhere and don't install from a public package index. Use the Workbench
+Install only the wheel from this page, never a package of the same name from a
+public package index. If you haven't received the checksum, use the Workbench
 instead; remote access isn't ready for you yet.
 
 You also need Python 3.10 or newer.
@@ -35,8 +38,9 @@ or download
 [the ZIP file](https://github.com/QSCSoftwareEcosystem/EQO-training/archive/refs/heads/main.zip),
 extract it, and open a terminal in the extracted `EQO-training-main` folder.
 
-Save the wheel file in this folder. In the commands below, replace
-`<wheel-file>` with its name, without `.whl`.
+Extract the downloaded ZIP file into this folder, so the `.whl` file sits next
+to `README.md`. In the commands below, replace `<wheel-file>` with its name,
+without `.whl`.
 
 ## 2. Check the wheel's checksum
 

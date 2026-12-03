@@ -1,12 +1,18 @@
-# EQO training dry run — December 4, 2026
+# Dry-run agenda — December 4, 2026
 
 **Time:** Friday, December 4, 10:00 a.m.–12:00 p.m. America/New_York (ET)
 
 **Host:** EQO Workbench
 
+**Audience:** the testing committee: training evaluators and developers. Each
+person also carries out one of the [dry-run assignments](shared-task/dry-run.md).
+
 **Format:** Online, facilitated shared scientific task. Participants work
 individually from their own accounts and compare conclusions in a whole-group
 debrief.
+
+This session rehearses the core of the EQO training. The full training will
+be longer and gets its own agenda, based on what the dry run finds.
 
 ## The shared task
 

@@ -67,8 +67,14 @@
       <section class="section wrap" id="agenda" aria-labelledby="agenda-title">
         <div class="section-heading">
           <div><h2 id="agenda-title">One shared task across EQO</h2></div>
-          <a class="text-link desktop-link" href="agenda.html">Read facilitator notes</a>
+          <p class="heading-aside">Two agendas: the two-hour dry run on December 4, and the four-hour training that follows it.</p>
         </div>
+        <div class="agenda-tabs" role="tablist" aria-label="Agendas" hidden>
+          <button class="agenda-tab" type="button" role="tab" id="tab-dry-run" aria-controls="panel-dry-run" aria-selected="true">2-hour dry run<span>December 4 · testing committee</span></button>
+          <button class="agenda-tab" type="button" role="tab" id="tab-training" aria-controls="panel-training" aria-selected="false" tabindex="-1">4-hour training<span>Date to be decided · provisional</span></button>
+        </div>
+        <div class="agenda-panel" id="panel-dry-run" role="tabpanel" aria-labelledby="tab-dry-run">
+        <h3 class="agenda-panel-title">2-hour dry run · December 4</h3>
         <ol class="timeline">
           <li class="timeline-item">
             <div class="timeline-time"><time datetime="2026-12-04T10:00:00-05:00">10:00</time> <span>5 min</span></div><span class="timeline-node" aria-hidden="true"></span>
@@ -119,6 +125,71 @@
             <div class="timeline-content"><h3>Buffer</h3><p>Time held in reserve for sign-in or service delays.</p></div>
           </li>
         </ol>
+        <a class="text-link agenda-more" href="agenda.html">Full dry-run agenda and facilitator notes</a>
+        </div>
+        <div class="agenda-panel" id="panel-training" role="tabpanel" aria-labelledby="tab-training">
+        <h3 class="agenda-panel-title">4-hour training · date to be decided</h3>
+        <p class="agenda-note">Elapsed time from the start. Block lengths are provisional and will be adjusted after the dry run.</p>
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-time">0:00 <span>10 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Welcome, goals, and execution boundaries</h3><p>Session goals, the support contact, and the hardware and scheduler limits; answer the opening question.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">0:10 <span>20 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Sign in and Workbench orientation</h3><p>Sign in with your own account and locate Overview, Tools, Knowledge, Assistant, Compose, Data, Runs, and Artifacts.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">0:30 <span>15 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>EQO concepts and service discovery</h3><p>Tell capabilities, workflows, services, workers, and readiness apart.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">0:45 <span>15 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Frame the scientific question</h3><p>State a testable question and what evidence would answer it.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">1:00 <span>25 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Inspect the experiment and workflow</h3><p>Trace the published operation, its version, typed handoffs, outputs, and limits.</p></div>
+          </li>
+          <li class="timeline-item timeline-break">
+            <div class="timeline-time">1:25 <span>10 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Break</h3></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">1:35 <span>15 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Readiness and safe execution</h3><p>Interpret the preflight status and the go/no-go decision.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">1:50 <span>25 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Guided run or prepared-run walkthrough</h3><p>Follow an operator-led bounded run, or inspect the prepared fallback if a gate blocks it.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">2:15 <span>25 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Inspect results, artifacts, and provenance</h3><p>Connect run state and artifact evidence to the workflow and runtime provenance.</p></div>
+          </li>
+          <li class="timeline-item timeline-break">
+            <div class="timeline-time">2:40 <span>10 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Break</h3></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">2:50 <span>20 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Remote client lab: CLI and Python</h3><p>Read-only discovery with your installed client, if client access is approved.</p></div>
+          </li>
+          <li class="timeline-item timeline-highlight">
+            <div class="timeline-time">3:10 <span>25 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Interpret evidence and limitations</h3><p>Separate supported observations from unsupported claims; answer the opening question again.</p></div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-time">3:35 <span>10 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Recovery, feedback, and next steps</h3><p>How to respond to blocked states, and where to get help.</p></div>
+          </li>
+          <li class="timeline-item timeline-last">
+            <div class="timeline-time">3:45 <span>15 min</span></div><span class="timeline-node" aria-hidden="true"></span>
+            <div class="timeline-content"><h3>Buffer</h3><p>Time held in reserve for sign-in, service, or client delays.</p></div>
+          </li>
+        </ol>
+        <a class="text-link agenda-more" href="training-agenda.html">Full 4-hour training agenda</a>
+        </div>
       </section>
 
       <section class="activity-section" id="activities" aria-labelledby="activities-title">
@@ -162,5 +233,31 @@
     <footer class="site-footer">
       <div class="wrap footer-inner"><a class="wordmark footer-wordmark" href="#top" aria-label="EQO-QSC Training home"><img class="qsc-logo" src="assets/qsc-logo-white.png" alt="" width="600" height="200"><span class="wordmark-divider" aria-hidden="true"></span><span><span class="wordmark-product">EQO-QSC</span><span class="wordmark-muted">TRAINING</span></span></a><p>Dry-run materials · December 4, 2026</p><a class="footer-link" href="agenda.html">2-hour dry run</a><a class="footer-link" href="training-agenda.html">4-hour training</a></div>
     </footer>
+    <script>
+    (() => {
+      const list = document.querySelector('.agenda-tabs');
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      const select = (tab, focus) => {
+        for (const t of tabs) {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        }
+        if (focus) tab.focus();
+      };
+      list.hidden = false;
+      document.getElementById('agenda').classList.add('has-tabs');
+      select(tabs[0]);
+      list.addEventListener('click', (e) => { const t = e.target.closest('[role="tab"]'); if (t) select(t); });
+      list.addEventListener('keydown', (e) => {
+        const i = tabs.indexOf(document.activeElement);
+        const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(tabs[(next + tabs.length) % tabs.length], true);
+      });
+    })();
+    </script>
   </body>
 </html>

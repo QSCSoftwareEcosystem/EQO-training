@@ -25,10 +25,12 @@ use the same QEC sweep and compare what its evidence can support.
 
 ## Before you start
 
-You need Python 3.10 or newer and the EQO client package from the approved
-internal source. Jupyter is needed only for the notebook. If your machine does
-not trust the pilot CA, obtain `eqo-pilot-root-ca.crt` through the designated
-internal channel and pass its path to the client. Keep TLS verification on.
+Read [Install the EQO remote client](INSTALL.md) before using the CLI, Python,
+or notebook examples. It explains the isolated Python environment and the
+operator-provided package source and version. Jupyter is needed only for the
+notebook. If your machine does not trust the pilot CA, obtain
+`eqo-pilot-root-ca.crt` through the designated internal channel and pass its
+path to the client. Keep TLS verification on.
 
 These examples do not submit workflows or create, change, or delete EQO data.
 The remote client deliberately blocks mutations when using proxy Basic Auth.

@@ -15,8 +15,9 @@
 - [ ] I know who to contact if sign-in or access fails.
 - [ ] I understand this is a dry run and will not submit hardware work.
 - [ ] If CLI or Python access is offered, I received the approved installation
-      instructions and authentication method separately, and installed the
-      client before the session day.
+      source and exact version, the [installation guide](examples/INSTALL.md),
+      and authentication method separately, and installed the client before
+      the session day.
 - [ ] If remote client examples are offered, I can open the [CLI, Python, and
       Jupyter example guide](examples/).
 

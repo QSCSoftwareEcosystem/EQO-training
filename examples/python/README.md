@@ -1,7 +1,7 @@
 # Python script examples
 
-Run these from the repository root after installing the EQO client from the
-approved internal source. Each script prompts for your account and password;
+First follow [Install the EQO remote client](../INSTALL.md), then run these
+from the repository root. Each script prompts for your account and password;
 the password is hidden and is not written to the script or shell history.
 
 On macOS or Linux, pass the CA bundle path like this:

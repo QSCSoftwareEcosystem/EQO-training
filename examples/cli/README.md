@@ -1,5 +1,8 @@
 # Remote CLI walkthrough
 
+Before starting, follow [Install the EQO remote client](../INSTALL.md). The
+`eqo` command is included in the operator-approved client distribution.
+
 The remote CLI uses the Workbench's HTTPS origin and API route. It stores only
 the endpoint profile; each command prompts for your account and password. The
 password prompt does not echo your input.

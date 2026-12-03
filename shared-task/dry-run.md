@@ -58,8 +58,11 @@ Use one severity per finding:
 - Note where the chat check-ins worked as a progress signal and where they
   didn't.
 
+- Compare the actual timings with the block lengths in the
+  [four-hour training agenda](../training-agenda.md).
+
 **Deliver:** the completed timing log, and the three blocks that most need
-more or less time.
+more or less time, in this session and in the four-hour agenda.
 
 ### E2 · Materials against the real Workbench
 
@@ -92,6 +95,8 @@ intended answer.
 - Check whether the evidence card captures what the debrief needs, and whether
   the debrief questions fit in 15 minutes.
 - Compare the opening and closing poll results.
+- Read the [four-hour training agenda](../training-agenda.md) and judge
+  whether it covers what this session missed.
 
 **Deliver:** whether the session met its learning outcomes (see the
 [agenda](../agenda.md)), and what to change in the task or debrief.

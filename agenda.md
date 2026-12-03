@@ -1,4 +1,11 @@
-# Dry-run agenda — December 4, 2026
+# Agendas
+
+There are two agendas:
+[the two-hour dry run on December 4](#two-hour-dry-run--december-4-2026), and
+[the four-hour training](#four-hour-training--date-to-be-decided) that follows
+it.
+
+## Two-hour dry run — December 4, 2026
 
 **Time:** Friday, December 4, 10:00 a.m.–12:00 p.m. America/New_York (ET)
 
@@ -14,7 +21,7 @@ debrief.
 This session rehearses the core of the EQO training. The full training will
 be longer and gets its own agenda, based on what the dry run finds.
 
-## The shared task
+### The shared task
 
 Participants investigate one question using the same EQO environment and the
 same evidence:
@@ -34,7 +41,7 @@ facilitator guide, observation card, operator preflight, and a
 [design manifest](shared-task/data/design-manifest.csv). The manifest records
 conditions; it is not measured data.
 
-## Session outcomes
+### Session outcomes
 
 By noon, participants should be able to:
 
@@ -50,7 +57,7 @@ By noon, participants should be able to:
 This is a dry run. No hardware or facility-scheduler work is authorized.
 Simulated results are not hardware evidence.
 
-## Agenda at a glance
+### Agenda at a glance
 
 | Time | Activity | Participant action | Evidence / outcome |
 |---|---|---|---|
@@ -69,7 +76,7 @@ Simulated results are not hardware evidence.
 
 **Total: 110 minutes of activities plus 10 minutes of buffer.**
 
-## Facilitator notes
+### Facilitator notes
 
 - Follow the [run sheet](shared-task/run-sheet.md) for each block's chat
   prompt, poll, and cutoff time.
@@ -88,9 +95,20 @@ Simulated results are not hardware evidence.
 - If a gate fails, the fallback is a prepared successful run or a design-only
   analysis. Do not invent results or bypass admission/readiness.
 
-## Operator preparation
+### Operator preparation
 
 Complete the [operator preflight](shared-task/operator-preflight.md). Confirm
 the exact workflow/version, optional ChatQEC and Knowledge availability, Data
 path, client package/CA setup, and one safe completed fallback before the
 session. Confirm the run cannot reach hardware or a facility scheduler.
+
+## Four-hour training — date to be decided
+
+**Audience:** researchers and developers learning to use EQO.
+
+The full participant training. Block lengths are provisional and will be
+adjusted using the timing log and findings from the dry run. The
+[full training agenda](training-agenda.md) has the learning outcomes,
+facilitator notes, and preparation.
+
+{% include training-agenda-table.md %}

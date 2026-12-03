@@ -118,8 +118,10 @@ unclear or wrong states.
 ### D2 · CLI and Python client
 
 **Before:** install the client on your own machine by Thursday, December 3,
-following the [examples](../examples/), and run `eqo remote status`. Tell the
-facilitator your operating system, so the group covers more than one.
+following the [installation guide](../examples/INSTALL.md), up to and including
+`eqo remote status training`. Tell the facilitator your operating system, so
+the group covers more than one. Report any step of the guide that was unclear
+or didn't work as written.
 
 **During:**
 

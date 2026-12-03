@@ -1,37 +1,67 @@
 # Install the EQO remote client
 
-The EQO Python client is a library for reading EQO through its authenticated
-HTTPS API. The import name is `eqo`; the current repository distribution name
-is `qhpc-ecosystem`. It is not currently published as a separate `eqo-client`
-package.
+The EQO remote client gives you the `eqo` command and the `eqo` Python library.
+Both read EQO through its HTTPS API; they cannot submit or change anything.
+Install it before the session day, not during the session.
 
-## Before installing
+## What you need
 
-The EQO API client itself uses only the Python standard library. Installing
-the currently built `qhpc-ecosystem` distribution, however, also installs its
-declared runtime dependencies and includes local EQO components. A smaller
-client-only distribution has not been released yet. For this training, use
-only a reviewed wheel and checksum supplied by the session operator; do not
-install from a public package index.
+The session operator sends you these through the approved internal channel:
 
-The session operator must provide these items through the approved internal
-channel:
-
-- The reviewed wheel file, exact version, and its SHA-256 checksum.
+- The client wheel file (a file ending in `.whl`) and its SHA-256 checksum.
 - The EQO HTTPS Workbench URL.
-- The pilot CA certificate, if it is not already trusted by your operating
-  system.
+- The pilot CA certificate, if your operating system doesn't already trust it.
 - Your own EQO account details and the support contact.
 
-Do not install an unpinned build from a public package index or guess a package
-URL. If the operator has not provided the wheel and checksum, use the
-Workbench; remote CLI/Python access is not ready for participants yet.
+If you haven't received the wheel and its checksum, don't look for the package
+elsewhere and don't install from a public package index. Use the Workbench
+instead; remote access isn't ready for you yet.
 
-## Create an isolated environment
+You also need Python 3.10 or newer.
 
-Python 3.10 or newer is required. Save the operator-provided wheel in a local
-folder. Check its checksum against the value sent separately by the operator
-before installing. Replace `<wheel-file>` below with the local wheel filename.
+## 1. Get the training repository
+
+The Python examples run from this repository's folder. Either clone it:
+
+```bash
+git clone https://github.com/QSCSoftwareEcosystem/EQO-training.git
+cd EQO-training
+```
+
+or download
+[the ZIP file](https://github.com/QSCSoftwareEcosystem/EQO-training/archive/refs/heads/main.zip),
+extract it, and open a terminal in the extracted `EQO-training-main` folder.
+
+Save the wheel file in this folder. In the commands below, replace
+`<wheel-file>` with its name, without `.whl`.
+
+## 2. Check the wheel's checksum
+
+Do this before installing. Compare the output with the checksum the operator
+sent. If they differ, stop and contact the operator.
+
+macOS:
+
+```bash
+shasum -a 256 '<wheel-file>.whl'
+```
+
+Linux:
+
+```bash
+sha256sum '<wheel-file>.whl'
+```
+
+Windows PowerShell:
+
+```powershell
+Get-FileHash .\<wheel-file>.whl -Algorithm SHA256
+```
+
+## 3. Install in a separate Python environment
+
+The client goes into its own environment (`.venv`), so it doesn't touch the
+rest of your Python setup.
 
 ### macOS or Linux
 
@@ -39,13 +69,7 @@ before installing. Replace `<wheel-file>` below with the local wheel filename.
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install --no-deps './<wheel-file>.whl'
-```
-
-Verify the checksum on macOS/Linux before installation:
-
-```bash
-sha256sum '<wheel-file>.whl'
+python -m pip install './<wheel-file>.whl'
 ```
 
 ### Windows PowerShell
@@ -54,80 +78,90 @@ sha256sum '<wheel-file>.whl'
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install --no-deps '.\<wheel-file>.whl'
+python -m pip install '.\<wheel-file>.whl'
 ```
 
-Verify the checksum in PowerShell before installation:
+If PowerShell blocks `Activate.ps1`, skip that line and call the environment's
+programs by their full path instead, in this step and in every later command:
+use `.venv\Scripts\python.exe` wherever a command says `python`, and
+`.venv\Scripts\eqo.exe` wherever it says `eqo`.
 
-```powershell
-Get-FileHash .\<wheel-file>.whl -Algorithm SHA256
+pip also installs four small packages the `eqo` command needs: cryptography,
+jsonschema, numpy, and PyYAML.
+
+## 4. Check the installation
+
+With the environment active, check that the Python library loads:
+
+```bash
+python -c "from eqo import EQOClient; from importlib.metadata import version; print('eqo import OK; qhpc-ecosystem', version('qhpc-ecosystem'))"
 ```
 
-If PowerShell blocks environment activation, use the environment's interpreter
-directly instead:
+Then check that the `eqo` command has the remote commands:
 
-```powershell
-.venv\Scripts\python.exe -m pip install --no-deps '.\<wheel-file>.whl'
+```bash
+eqo remote --help
 ```
 
-The `--no-deps` option avoids installing the server distribution's unrelated
-runtime dependencies. The client and CLI use Python's standard library.
-Jupyter dependencies are installed separately below. Do not substitute a
-source checkout's editable install for a participant install.
+The help lists `profile`, `status`, `capabilities`, `workflows`, and `runs`.
+If it says `invalid choice: 'remote'`, the wheel doesn't include the remote
+client. Tell the operator.
 
-## Optional Jupyter setup
+Finally, connect to EQO. Use the Workbench URL from the operator. Leave out
+`--ca-bundle` if your system already trusts the pilot CA; otherwise use the
+path where you saved the certificate.
 
-Jupyter is not required for the Python scripts. To use the notebooks, install
-Jupyter in the same environment and register that environment as a kernel:
+```bash
+eqo remote profile add training https://eqo.example.org
+eqo remote status training --ca-bundle /path/to/eqo-pilot-root-ca.crt
+```
+
+The command asks for your account and password; the password isn't shown as
+you type. A working connection reports `"status": "ok"`. Tell the operator
+whether this worked and which operating system you used.
+
+## 5. Optional: Jupyter
+
+You need Jupyter only for the notebooks, not for the scripts. To use them,
+install Jupyter in the same environment and register it as a kernel:
 
 ```bash
 python -m pip install 'ipython>=8' ipykernel
 python -m ipykernel install --user --name eqo-training --display-name "Python (EQO training)"
 ```
 
-Launch Jupyter from the activated environment, then select **Python (EQO
-training)** as the notebook kernel. In a notebook, `sys.executable` shows the
-selected kernel's Python path.
+Start Jupyter from the active environment and choose the
+**Python (EQO training)** kernel. In a notebook, `sys.executable` shows which
+Python the kernel uses.
 
-## Check the installation
+## Next steps
 
-With the environment activated, confirm that Python can import the client and
-show its installed distribution version:
+- [CLI walkthrough](cli/README.md)
+- [Python examples](python/README.md)
 
-```bash
-python -c "from eqo import EQOClient; from importlib.metadata import version; print('eqo import OK; qhpc-ecosystem', version('qhpc-ecosystem'))"
-```
-
-Then follow the [read-only Python examples](python/README.md). The examples
-prompt for your account and hidden password; they do not save credentials.
+The examples ask for your account and password each time and don't save them.
 Never put a password or token in a command, script, notebook cell, or saved
-notebook output.
+notebook output. Keep certificate verification on, and use only the HTTPS
+Workbench URL provided for the training, never a private IP address or an
+internal API port.
 
-## TLS and connection check
+A working `status` check confirms connection and sign-in. The operator still
+checks separately that your account's permissions and audit records are
+correct.
 
-Keep certificate verification enabled. If the operator provides a CA bundle,
-pass its local path with `--ca-bundle` as shown in the Python examples. Do not
-use a private IP or an internal API port; use only the HTTPS Workbench URL
-provided for the training.
+## Remove the client
 
-The client walkthroughs are read-only. A successful health response confirms
-connectivity and authentication, but the operator must separately confirm
-that account authorization and audit attribution work correctly.
-
-To remove only the EQO package from the active environment, run:
+To remove only the client package, with the environment active:
 
 ```bash
 python -m pip uninstall qhpc-ecosystem
 ```
 
-## Remove the environment
+To remove everything, run `deactivate` (on Windows, close the terminals that
+use the environment), then delete the `.venv` folder.
 
-Deactivate the environment, then remove its `.venv` directory when you no
-longer need it:
+## About the package
 
-```bash
-deactivate
-```
-
-On Windows, close terminals using the environment, then delete the `.venv`
-folder from the training repository.
+The wheel's distribution name is `qhpc-ecosystem`; the import name is `eqo`.
+There's no separate client-only package yet, so the wheel also contains server
+components. They stay unused on your machine.

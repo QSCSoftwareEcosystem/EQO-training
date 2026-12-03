@@ -17,7 +17,7 @@ states; do not infer readiness from a successful page load.
 | Data | Stage `data/design-manifest.csv` through the approved Data mechanism, if supported; verify it appears to a participant | |
 | Runs/Artifacts | Prepare one successful completed fallback run and verify both typed artifacts exist | |
 | Python | Run the shared service or run-inspection example from a test client | |
-| CLI | Check `eqo remote status`, workflow list, and run list from the intended OS clients | |
+| CLI | Install the wheel you will send to participants by following the [installation guide](../examples/INSTALL.md); confirm `eqo remote --help` lists the remote commands (builds without the remote client don't); then check `eqo remote status training`, workflow list, and run list from the intended OS clients | |
 
 If Data upload is not supported or not configured, don't bypass the interface.
 Mark the Data surface unavailable and use the repository copy as the shared

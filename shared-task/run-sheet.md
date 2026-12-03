@@ -20,8 +20,11 @@ intended answer, the ChatQEC prompt, and the fallback table.
 **By Thursday, December 3**
 
 - Every participant has tested sign-in to the Workbench.
-- Anyone who will use the CLI or Python client has installed it and run
-  `eqo remote status`. Nobody installs during the session.
+- The operator has sent the client wheel and its checksum to everyone who
+  will use the CLI or Python client.
+- Those people have followed the
+  [installation guide](../examples/INSTALL.md) and run
+  `eqo remote status training`. Nobody installs during the session.
 - Give each person one of the six [dry-run assignments](dry-run.md)
   (E1–E3 for training evaluators, D1–D3 for developers). D2 testers install
   the client today and tell you their OS.

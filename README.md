@@ -1,12 +1,14 @@
 # EQO Training
 
-Training materials for the EQO dry run on **Friday, December 4, 2026, 10:00 a.m.–12:00 p.m. America/New_York**.
+EQO materials for a two-hour dry run and the separate four-hour participant
+training.
 
 Open [`index.html`](index.html) for the session overview, activities, and at-a-glance agenda.
 
 ## Materials
 
-- [Agenda and hands-on activities](agenda.md)
+- [Two-hour dry-run agenda](agenda.md)
+- [Four-hour training agenda](training-agenda.md)
 - [Participant checklist and feedback](participant-checklist.md)
 - [Shared scientific task: threshold evidence](shared-task/)
 - [CLI, Python, and Jupyter examples](examples/)
@@ -16,7 +18,8 @@ This repository is the attendee-facing packet. Operator-only deployment details 
 
 ## Session scope
 
-This is a dry run centered on one shared scientific task: evaluate what a
-bounded QEC sweep can support. Do not submit hardware or facility-scheduler
-work. Remote CLI and Python examples are read-only; use them only after client
-access has been confirmed for the session.
+The dry run is a rehearsal centered on one shared scientific task. The
+four-hour agenda is the fuller participant training. Neither agenda authorizes
+hardware or facility-scheduler work. Remote CLI and Python examples are
+read-only; use them only after client access has been confirmed for the
+session.

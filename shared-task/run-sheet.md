@@ -20,7 +20,7 @@ intended answer, the ChatQEC prompt, and the fallback table.
 **By Thursday, December 3**
 
 - Every participant has tested sign-in to the Workbench.
-- The operator has sent the client wheel and its checksum to everyone who
+- The operator has sent the `eqo-client` wheel and its checksum to everyone who
   will use the CLI or Python client.
 - Those people have followed the
   [installation guide](../examples/INSTALL.md) and run

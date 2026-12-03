@@ -1,14 +1,17 @@
 # Install the EQO remote client
 
-The EQO remote client gives you the `eqo` command and the `eqo` Python library.
-Both read EQO through its HTTPS API; they cannot submit or change anything.
+The EQO remote client, `eqo-client`, gives you the `eqo` command and the `eqo`
+Python library. Both read EQO through its HTTPS API; they cannot submit or
+change anything. The client is a single small file with no other dependencies,
+so installing it downloads nothing.
 Install it before the session day, not during the session.
 
 ## What you need
 
 The session operator sends you these through the approved internal channel:
 
-- The client wheel file (a file ending in `.whl`) and its SHA-256 checksum.
+- The client wheel file, named like `eqo_client-0.1.0+g1234abc-py3-none-any.whl`,
+  and its SHA-256 checksum.
 - The EQO HTTPS Workbench URL.
 - The pilot CA certificate, if your operating system doesn't already trust it.
 - Your own EQO account details and the support contact.
@@ -68,8 +71,7 @@ rest of your Python setup.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install './<wheel-file>.whl'
+python -m pip install --no-index './<wheel-file>.whl'
 ```
 
 ### Windows PowerShell
@@ -77,8 +79,7 @@ python -m pip install './<wheel-file>.whl'
 ```powershell
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install '.\<wheel-file>.whl'
+python -m pip install --no-index '.\<wheel-file>.whl'
 ```
 
 If PowerShell blocks `Activate.ps1`, skip that line and call the environment's
@@ -86,26 +87,28 @@ programs by their full path instead, in this step and in every later command:
 use `.venv\Scripts\python.exe` wherever a command says `python`, and
 `.venv\Scripts\eqo.exe` wherever it says `eqo`.
 
-pip also installs four small packages the `eqo` command needs: cryptography,
-jsonschema, numpy, and PyYAML.
+`--no-index` makes pip install only the file you checked, without contacting
+any package index.
+
+Use a new environment. If you already have the full EQO package
+(`qhpc-ecosystem`) installed somewhere, don't install `eqo-client` into that
+environment: both provide the `eqo` command.
 
 ## 4. Check the installation
 
-With the environment active, check that the Python library loads:
+With the environment active, check the installed version:
 
 ```bash
-python -c "from eqo import EQOClient; from importlib.metadata import version; print('eqo import OK; qhpc-ecosystem', version('qhpc-ecosystem'))"
+eqo --version
 ```
 
-Then check that the `eqo` command has the remote commands:
+It shows `eqo (eqo-client 0.1.0+g…)`; the part after `+g` identifies the build.
+Include this line when you report a problem. Then check that the Python library
+loads:
 
 ```bash
-eqo remote --help
+python -c "from eqo import EQOClient; print('eqo import OK')"
 ```
-
-The help lists `profile`, `status`, `capabilities`, `workflows`, and `runs`.
-If it says `invalid choice: 'remote'`, the wheel doesn't include the remote
-client. Tell the operator.
 
 Finally, connect to EQO. Use the Workbench URL from the operator. Leave out
 `--ca-bundle` if your system already trusts the pilot CA; otherwise use the
@@ -154,7 +157,7 @@ correct.
 To remove only the client package, with the environment active:
 
 ```bash
-python -m pip uninstall qhpc-ecosystem
+python -m pip uninstall eqo-client
 ```
 
 To remove everything, run `deactivate` (on Windows, close the terminals that
@@ -162,6 +165,5 @@ use the environment), then delete the `.venv` folder.
 
 ## About the package
 
-The wheel's distribution name is `qhpc-ecosystem`; the import name is `eqo`.
-There's no separate client-only package yet, so the wheel also contains server
-components. They stay unused on your machine.
+The package is called `eqo-client`; in Python you import it as `eqo`. It
+contains only the read-only client: no server, Workbench, or worker code.

@@ -23,15 +23,20 @@ There are two tracks:
   Testing a blocked state means observing it, not forcing it.
 - **Note the time.** Each finding is more useful with the block or clock time
   it happened.
+- **Notes now, report later.** During the session, jot short notes with the
+  time. Don't stop to write full findings; you'd miss what happens next.
 - **No secrets in reports.** Leave out passwords, tokens, internal hostnames,
   and private artifact contents. Paste error messages only after removing
   those.
 
 ## How to report
 
-Record each problem or idea in the [findings report](findings.html) as you go.
+After the session, turn your notes into the [findings report](findings.html).
 It keeps a draft in your browser and exports everything as one Markdown file.
 Send it to the facilitator by the end of the day on December 4.
+
+The individual evidence card is optional in the dry run. The facilitator fills
+in one shared card with the group in the debrief.
 
 Use one severity per finding:
 
@@ -92,8 +97,8 @@ intended answer.
   being told. Note where they were led to it.
 - Rate the ChatQEC answer: is it correct, does it cite sources, and do the
   citations support what it says?
-- Check whether the evidence card captures what the debrief needs, and whether
-  the debrief questions fit in 15 minutes.
+- Check whether the shared evidence card captures what the debrief needs, and
+  whether the debrief questions fit in 15 minutes.
 - Compare the opening and closing poll results.
 - Read the [four-hour training agenda](../training-agenda.md) and judge
   whether it covers what this session missed.
@@ -132,7 +137,8 @@ or didn't work as written.
 
 - Run the [CLI walkthrough](../examples/cli/README.md) and the
   [run-inspection script](../examples/python/inspect_run.py) against the
-  shared run.
+  shared run on your own. The session only has a 5-minute operator demo, so
+  start once the run ID is posted (around 10:50), alongside the other blocks.
 - Check that the workflow ID, version, run state, and artifact list match what
   the Workbench shows.
 - Check that the client stays read-only and that error messages say what to
@@ -164,6 +170,7 @@ mismatched fields.
 
 ## Everyone, at the end
 
-Answer the feedback questions in the
+In the committee debrief (11:38), give your top finding in one sentence.
+After the session, answer the feedback questions in the
 [participant checklist](../participant-checklist.md), and add your single most
 important recommendation for the real training to your findings report.

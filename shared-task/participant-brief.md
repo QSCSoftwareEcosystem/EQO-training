@@ -1,7 +1,9 @@
 # Participant brief
 
 This session is a dry run. Do the task below as a participant would, and
-carry out your [dry-run assignment](dry-run.md) alongside it.
+carry out your [dry-run assignment](dry-run.md) alongside it. In the dry run,
+your own evidence card is optional; the group fills in one shared card in the
+debrief.
 
 ## Challenge
 

@@ -20,7 +20,9 @@ eqo remote profile show training
 ## 2. Check the API connection
 
 If the pilot CA is not installed in your operating system's trust store, pass
-the CA bundle path. The same option works on Windows, macOS, and Linux; use the
+the path of [eqo-pilot-root-ca.crt](../../downloads/eqo-pilot-root-ca.crt)
+(check its fingerprint first, see the
+[install guide](../INSTALL.md#check-the-certificate)). The same option works on Windows, macOS, and Linux; use the
 path syntax for your OS.
 
 ```bash

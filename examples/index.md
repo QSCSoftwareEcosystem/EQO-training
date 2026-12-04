@@ -58,9 +58,10 @@ These notebooks also need `numpy` and `matplotlib`.
 Read [Install the EQO remote client](INSTALL.md) before using the CLI, Python,
 or notebook examples. It explains the isolated Python environment and the
 operator-provided package source and version. Jupyter is needed only for the
-notebook. If your machine does not trust the pilot CA, obtain
-`eqo-pilot-root-ca.crt` through the designated internal channel and pass its
-path to the client. Keep TLS verification on.
+notebook. If your machine does not trust the pilot CA, download
+[eqo-pilot-root-ca.crt](../downloads/eqo-pilot-root-ca.crt), check its
+fingerprint as described in the install guide, and pass its path to the client.
+Keep TLS verification on.
 
 Apart from the scientific notebooks in run mode, these examples do not submit
 workflows or create, change, or delete EQO data.

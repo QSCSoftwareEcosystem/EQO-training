@@ -4,7 +4,9 @@ First follow [Install the EQO remote client](../INSTALL.md), then run these
 from the repository root. Each script prompts for your account and password;
 the password is hidden and is not written to the script or shell history.
 
-On macOS or Linux, pass the CA bundle path like this:
+If your system doesn't trust the pilot CA, download
+[eqo-pilot-root-ca.crt](../../downloads/eqo-pilot-root-ca.crt) (the install
+guide shows how to check it). On macOS or Linux, pass its path like this:
 
 ```bash
 python examples/python/service_inventory.py https://eqo.example.org \

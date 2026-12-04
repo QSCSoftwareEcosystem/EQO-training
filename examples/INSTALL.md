@@ -11,13 +11,39 @@ Install it before the session day, not during the session.
 - The client: download
   [eqo-client-0.1.0-gad8e668.zip](../downloads/eqo-client-0.1.0-gad8e668.zip).
   It contains one wheel file, `eqo_client-0.1.0+gad8e668-py3-none-any.whl`.
+- The pilot CA certificate, if your operating system doesn't already trust it:
+  download [eqo-pilot-root-ca.crt](../downloads/eqo-pilot-root-ca.crt) and
+  check its fingerprint (see below).
 
 The session operator sends you these through the approved internal channel:
 
 - The wheel's SHA-256 checksum, so you can check the download.
 - The EQO HTTPS Workbench URL.
-- The pilot CA certificate, if your operating system doesn't already trust it.
 - Your own EQO account details and the support contact.
+
+### Check the certificate
+
+The certificate is the root `Caddy Local Authority - 2026 ECC Root`, valid
+until September 14, 2036. Its SHA-256 fingerprint must be:
+
+```text
+DB:EE:CC:95:93:9F:69:BC:9E:06:57:88:4A:B7:29:39:E6:3E:38:E2:75:F7:18:11:43:E2:5D:62:4E:3D:31:9D
+```
+
+On macOS or Linux:
+
+```bash
+openssl x509 -in eqo-pilot-root-ca.crt -noout -fingerprint -sha256
+```
+
+On Windows (PowerShell):
+
+```powershell
+$c = [Security.Cryptography.X509Certificates.X509Certificate2]::new((Resolve-Path eqo-pilot-root-ca.crt).Path)
+([Security.Cryptography.SHA256]::Create().ComputeHash($c.RawData) | ForEach-Object { $_.ToString('X2') }) -join ':'
+```
+
+If the fingerprint differs, don't use the file; ask the operator.
 
 Install only the wheel from this page, never a package of the same name from a
 public package index. If you haven't received the checksum, use the Workbench
@@ -116,7 +142,8 @@ python -c "from eqo import EQOClient; print('eqo import OK')"
 
 Finally, connect to EQO. Use the Workbench URL from the operator. Leave out
 `--ca-bundle` if your system already trusts the pilot CA; otherwise use the
-path where you saved the certificate.
+path where you saved
+[eqo-pilot-root-ca.crt](../downloads/eqo-pilot-root-ca.crt).
 
 ```bash
 eqo remote profile add training https://eqo.example.org

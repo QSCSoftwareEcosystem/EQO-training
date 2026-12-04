@@ -35,6 +35,16 @@ EQO tools to answer it:
 - [Surface-code threshold](notebooks/science_qec_threshold.ipynb): below which
   physical error rate a larger code distance helps, with an independent
   cross-check (ChatQEC sweep, FTPrimitiveBench, LightStim).
+- [KCuF₃ spinons against neutron data](notebooks/science_kcuf3_spinons.ipynb):
+  build the spin chain from the QSC materials record, compute S(q,ω) with
+  OpenQEvo propagators, compare it with the MAPS measurement, and find the
+  Trotter error the spectrum tolerates (materials data, OpenQEvo). Needs the
+  materials data in EQO's data store or `KCUF3_DATA_DIR`.
+- [IQM hardware against the ideal](notebooks/science_iqm_hardware.ipynb):
+  a Bell pair against an NWQ-Sim reference, and a Steane logical qubit with and
+  without decoding (FTQC, IQM worker, NWQ-Sim). Needs an admitted IQM
+  `quantum-backend` worker; with `--iqm-simulation` the results are labelled
+  as simulated.
 
 Each notebook has two modes. In **run mode** it submits its workflows and
 groups the runs in an EQO study, which needs an endpoint that accepts

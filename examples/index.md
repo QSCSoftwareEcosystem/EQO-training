@@ -23,6 +23,26 @@ use the same QEC sweep and compare what its evidence can support.
 - [Workbench section activities](workbench/README.md): guided examples for
   Composer, Knowledge, ChatQEC, Data, and Artifacts.
 
+## Scientific examples
+
+Each of these notebooks starts from a research question and chains several
+EQO tools to answer it:
+
+- [Trotter accuracy against T-count](notebooks/science_trotter_cost.ipynb):
+  how many product-formula steps a target accuracy needs for a critical
+  transverse-field Ising chain, and what it costs in T gates (OpenQEvo,
+  NWQ-Sim, NWQEC).
+- [Surface-code threshold](notebooks/science_qec_threshold.ipynb): below which
+  physical error rate a larger code distance helps, with an independent
+  cross-check (ChatQEC sweep, FTPrimitiveBench, LightStim).
+
+Each notebook has two modes. In **run mode** it submits its workflows and
+groups the runs in an EQO study, which needs an endpoint that accepts
+submissions (EQO Local or an access token). In **review mode** (set
+`EQO_STUDY_ID`) it reads an existing study and repeats the analysis without
+submitting anything. Review mode works with the read-only training accounts.
+These notebooks also need `numpy` and `matplotlib`.
+
 ## Before you start
 
 Read [Install the EQO remote client](INSTALL.md) before using the CLI, Python,
@@ -32,7 +52,8 @@ notebook. If your machine does not trust the pilot CA, obtain
 `eqo-pilot-root-ca.crt` through the designated internal channel and pass its
 path to the client. Keep TLS verification on.
 
-These examples do not submit workflows or create, change, or delete EQO data.
+Apart from the scientific notebooks in run mode, these examples do not submit
+workflows or create, change, or delete EQO data.
 The remote client deliberately blocks mutations when using proxy Basic Auth.
 Use the Workbench for any action that changes state. A successful status
 request confirms connectivity and authentication, but does not by itself
